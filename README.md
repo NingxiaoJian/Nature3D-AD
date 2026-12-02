@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://ningxiaojian.github.io/Nature3D-AD/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-2f8f4e?logo=googlechrome&logoColor=white"></a>
   <a href="https://openreview.net/forum?id=WWUQ1mmWsN"><img alt="Paper" src="https://img.shields.io/badge/Paper-OpenReview-8c1b13"></a>
+  <a href="https://huggingface.co/datasets/NingxiaoJian/NaturalGrowth"><img alt="Dataset" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-NaturalGrowth-ffc107"></a>
   <a href="#-news"><img alt="NeurIPS 2026" src="https://img.shields.io/badge/NeurIPS-2026-purple"></a>
   <a href="#%EF%B8%8F-installation"><img alt="Python" src="https://img.shields.io/badge/python-3.10-blue"></a>
   <a href="#%EF%B8%8F-installation"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.4.0-red"></a>
@@ -11,16 +12,11 @@
 
 Official repository for the NeurIPS 2026 paper **"Nature3D-AD: Geometry-Aware Feature Learning for Natural-Growth 3D Anomaly Detection"**.
 
-<p align="center">
-  🌐 <a href="https://ningxiaojian.github.io/Nature3D-AD/"><b>Project Page</b></a> &nbsp;|&nbsp;
-  📄 <a href="https://openreview.net/forum?id=WWUQ1mmWsN"><b>Paper</b></a> &nbsp;|&nbsp;
-  📦 <a href="https://ningxiaojian.github.io/Nature3D-AD/"><b>Dataset</b></a>
-</p>
-
 Existing point cloud anomaly detection benchmarks target industrial parts with standard shapes. Agricultural products grow naturally, so their shape, size and texture vary widely and "normal" is much harder to define. To fill this gap, we build **NaturalGrowth**, the first point cloud anomaly detection benchmark for agricultural products, and propose **GESA**, which injects geometric priors into both the position embedding and the attention mechanism.
 
 ## 📢 News
 
+- **[2026-12]** The NaturalGrowth dataset is released on [HuggingFace](https://huggingface.co/datasets/NingxiaoJian/NaturalGrowth).
 - **[2026-09]** Our paper is accepted by *NeurIPS 2026*.
 
 ## 💡 Key Innovations
@@ -41,9 +37,17 @@ All results are obtained with a **single unified model per dataset** (multi-cate
 ## 📂 Datasets
 
 Our method is evaluated on the following benchmarks:
-- **NaturalGrowth** (ours, 31 agricultural categories): download from our [project page](https://ningxiaojian.github.io/Nature3D-AD/)
+- **NaturalGrowth** (ours, 31 agricultural categories): [HuggingFace](https://huggingface.co/datasets/NingxiaoJian/NaturalGrowth)
 - **Real3D-AD** ([official repo](https://github.com/M-3LAB/Real3D-AD))
 - **Anomaly-ShapeNet** ([HuggingFace](https://huggingface.co/datasets/Chopper233/Anomaly-ShapeNet), use `Anomaly-ShapeNet-v2/dataset/{pcd,obj}`)
+
+NaturalGrowth can be downloaded directly into the expected location:
+
+```bash
+pip install -U huggingface_hub
+hf download NingxiaoJian/NaturalGrowth --repo-type dataset --local-dir ./data/NaturalGrowth
+# Users in mainland China: export HF_ENDPOINT=https://hf-mirror.com before downloading
+```
 
 Please organize the datasets as follows:
 
@@ -177,9 +181,9 @@ sh experiments/Anomaly-ShapeNet/eval.sh 1 0
 ## 📄 Citation
 ```bibtex
 @inproceedings{
-anonymous2026naturedad,
+ning2026naturedad,
 title={Nature3D-{AD}: Geometry-Aware Feature Learning for Natural-Growth 3D Anomaly Detection},
-author={Jian Ning, Qin Zou, Linchun Wu, Kunmo Li, Chi Chen, Zhen Dong, Bisheng Yang, Qingquan Li},
+author={Jian Ning and Qin Zou and Linchun Wu and Kunmo Li and Chi Chen and Zhen Dong and Bisheng Yang and Qingquan Li},
 booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
 year={2026},
 url={https://openreview.net/forum?id=WWUQ1mmWsN}
@@ -198,5 +202,5 @@ We thank the authors of the following works for making their code publicly avail
 
 ## 📜 License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+The code is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details. The NaturalGrowth dataset is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
